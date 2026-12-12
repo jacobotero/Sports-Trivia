@@ -2,7 +2,6 @@
 
 A full-stack, production-ready daily sports trivia game built with the Next.js App Router. Users get one attempt per sport per day — answer 8 questions as fast as possible to earn XP, level up, and compete on leaderboards. Built entirely as a solo project to demonstrate end-to-end full-stack development.
 
-**Live demo:** _deploy to Vercel + Neon in ~5 minutes (see setup below)_
 
 ---
 
