@@ -24,12 +24,12 @@ export async function GET(req: Request) {
           {
             OR: [
               { name: { contains: query, mode: "insensitive" } },
-              { email: { contains: query, mode: "insensitive" } },
+              { email: { equals: query, mode: "insensitive" } },
             ],
           },
         ],
       },
-      select: { id: true, name: true, email: true },
+      select: { id: true, name: true },
       take: 10,
     });
 

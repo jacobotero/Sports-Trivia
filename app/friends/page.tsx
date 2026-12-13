@@ -15,7 +15,7 @@ import { Users, Search, UserPlus, Check, X, Loader2 } from "lucide-react";
 interface UserEntry {
   id: string;
   name: string | null;
-  email: string;
+  email?: string;
 }
 
 interface FriendEntry {
@@ -148,7 +148,7 @@ export default function FriendsPage() {
         <CardContent className="flex flex-col gap-3">
           <div className="flex gap-2">
             <Input
-              placeholder="Search by name or email…"
+              placeholder="Search by name or exact email…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSearch()}
@@ -161,7 +161,6 @@ export default function FriendsPage() {
             <div key={u.id} className="flex items-center gap-3 p-2 rounded-lg border border-border">
               <div className="flex-1">
                 <p className="font-medium text-sm">{u.name ?? "Player"}</p>
-                <p className="text-xs text-muted-foreground">{u.email}</p>
               </div>
               <Button size="sm" onClick={() => sendRequest(u.id)}>
                 <UserPlus className="h-4 w-4 mr-1" /> Add

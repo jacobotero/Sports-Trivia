@@ -1,6 +1,6 @@
 # FanatIQ — Daily Sports Trivia App
 
-A full-stack, production-ready daily sports trivia game built with the Next.js App Router. Users get one attempt per sport per day — answer 8 questions as fast as possible to earn XP, level up, and compete on leaderboards. Built entirely as a solo project to demonstrate end-to-end full-stack development.
+A full-stack daily sports trivia game built with the Next.js App Router. Users get one attempt per sport per day — answer 8 questions as fast as possible to earn XP, level up, and compete on leaderboards. Built entirely as a solo project to demonstrate end-to-end full-stack development.
 
 
 ---
@@ -66,7 +66,7 @@ app/
 │   ├── user/
 │   │   ├── check-name/       # Real-time username availability (GET)
 │   │   ├── reset/            # Delete all attempt + XP data for current user
-│   │   └── search/           # Find users by name or email
+│   │   └── search/           # Find users by name or exact email (emails are never returned)
 │   └── settings/name/        # Update display name
 ├── play/[sport]/             # Server component — enforce one-attempt rule, hand off to QuizRunner
 ├── leaderboard/              # Public leaderboard (overall + per-sport tabs)
@@ -111,15 +111,13 @@ Scoring is computed **server-side only** — the client submits an answer string
 ### 1. Install dependencies
 
 ```bash
-cd sportsdle
+cd Sports-Trivia
 npm install
 ```
 
 ### 2. Configure environment
 
-```bash
-cp .env.example .env
-```
+Create a `.env` file:
 
 ```env
 DATABASE_URL="postgresql://user:password@host:5432/fanatiq?sslmode=require"
@@ -131,7 +129,7 @@ NEXTAUTH_URL="http://localhost:3000"
 
 ```bash
 npm run db:push   # create tables
-npm run db:seed   # seed 120 questions (30 per sport)
+npm run db:seed   # seed the trivia question bank
 ```
 
 ### 4. Start dev server
